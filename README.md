@@ -79,14 +79,6 @@ Please read this section before reporting that a figure does not regenerate.
 
 **Reproducible only with a Bloomberg Terminal subscription.** The headline LiveMacro Score and its theme decomposition, meaning Figures 2 and 4. The scoring driver reads `Results/bloomberg_consensus/bloomberg_daily_consensus.csv` and `bloomberg_release_consensus.csv`, which hold the ECOS survey medians. We are not permitted to redistribute those files. Everything else the score needs is in the repository, including the frozen historical betas and sigmas under `step_15_2_historical_preprocessing/` and the event-window returns under `data_sp500futures/`.
 
-**Not yet released.** The paper evaluates four LLM agents. This initial release contains nowcast records for GPT-5 only. The Claude and Qwen records, and the corresponding job definitions, are planned for a later release. The shipped OpenRouter client is a working template, so you can point it at Qwen or any other OpenRouter-served model by changing `MODEL_ID`.
-
-## A note on the release calendar
-
-Release timestamps and event names are scraped from the public Investing.com economic calendar, which matches the Bloomberg Economic Calendar on both fields and is far easier to access programmatically. This applies to the calendar only.
-
-The consensus values are a separate matter. Investing.com publishes its own forecast column, which is **not** the Bloomberg ECOS median. Wherever the paper reports a comparison against the professional consensus, the consensus is the Bloomberg ECOS survey median taken from the Terminal, joined through `Results/bloomberg_consensus/`. Several scripts carry a `_bloomberg` suffix for exactly this reason. Investing.com supplies the released actual value and the release timestamp, and nothing else.
-
 ## License
 
 Code is released under the MIT License, see [LICENSE](LICENSE).
