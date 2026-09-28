@@ -6,6 +6,8 @@ This is the code and data release for *Can LLMs Take the Pulse of the Economy? A
 
 LLM agents produce hourly nowcasts for sixteen U.S. headline macroeconomic indicators over a pre-release window that closes at each official release. Because every nowcast is made before the release exists, the evaluation cannot be contaminated by pretraining data. Nowcast quality is scored two ways: a **LiveMacro Score** measured against announcement-window equity returns, and a **LiveBetting Score** measured as the return from simulated Polymarket-style trading. Federal Reserve regional-bank nowcasts, the Bloomberg ECOS professional consensus, and an auto-ARIMA model serve as comparators.
 
+See the [project website](https://livemacroeval.github.io/) for this month's LiveMacro Scores and LiveBetting results. We keep adding new models to track state-of-the-art performance. A new model runs for at least 10 event releases before it joins the main leaderboard, so that comparisons stay statistically meaningful. Until then it is added promptly to the quarterly leaderboards.
+
 ## What is in this repository
 
 ```
@@ -63,7 +65,7 @@ python backend/test_manual_run.py --model gpt-5-search-api
 
 ## Data availability
 
-All nowcast records for `gpt-5-search-api` are in the repository. Nothing needs to be downloaded separately.
+All nowcast records for `gpt-5-search-api` of the paper time period are in the repository. Nothing needs to be downloaded separately.
 
 `LiveMacro/data/` holds the complete records, including the `raw_model_output` column with the model's full response and the `citations` column with its web-search sources. `LiveMacro/data_light/` holds the same rows with those two text columns removed, which is the more convenient file if you only need the numeric nowcasts. `Results/data_from_serverA_serverB/final_analysis_data/` holds the unified per-model tables the scoring code reads.
 
@@ -72,8 +74,6 @@ These directories expand to roughly 260MB on checkout. They compress extremely w
 Third-party inputs that we cannot redistribute are documented in [DATA_SOURCES.md](DATA_SOURCES.md), which lists every external source, its license status, and how to obtain it. In short, the Bloomberg ECOS consensus is distributed only through a paid Bloomberg Terminal subscription, and the E-mini S&P 500 minute bars come from a commercial vendor. Both are excluded here. The scripts that consume them are included and documented, so anyone with the underlying subscriptions can regenerate the missing inputs.
 
 ## What you can reproduce from this release
-
-Please read this section before reporting that a figure does not regenerate.
 
 **Fully reproducible.** The nowcasting service itself, for any model you have an API key for. The auto-ARIMA baseline, which runs off FRED and the included external snapshot. The LiveBetting Score, which runs off the included Polymarket bucket prices and Federal Reserve nowcast series. The Figure 5 nowcast case studies, which render directly from the included data with no extra inputs.
 
